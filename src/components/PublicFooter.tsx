@@ -62,6 +62,18 @@ export function PublicFooter({ onNavigate }: PublicFooterProps) {
               </li>
               <li>
                 <a
+                  href="/#services"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    goAnchor('services');
+                  }}
+                  className="font-body text-sm text-light-on-primary-container hover:text-brand-gold transition-colors"
+                >
+                  Nos services
+                </a>
+              </li>
+              <li>
+                <a
                   href="/#vehicules"
                   onClick={(e) => {
                     e.preventDefault();
@@ -70,6 +82,18 @@ export function PublicFooter({ onNavigate }: PublicFooterProps) {
                   className="font-body text-sm text-light-on-primary-container hover:text-brand-gold transition-colors"
                 >
                   Nos véhicules
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#faq"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    goAnchor('faq');
+                  }}
+                  className="font-body text-sm text-light-on-primary-container hover:text-brand-gold transition-colors"
+                >
+                  Questions fréquentes
                 </a>
               </li>
               <li>
@@ -139,8 +163,8 @@ export function PublicFooter({ onNavigate }: PublicFooterProps) {
               Zone d&apos;intervention
             </h3>
             <p className="font-body text-sm text-light-on-primary-container text-pretty leading-relaxed">
-              Interventions sur l&apos;ensemble du Sénégal : Dakar, Thiès, Saint-Louis, Kaolack,
-              Tambacounda, Ziguinchor et toutes les régions.
+              Interventions à Dakar (Pikine, Guédiawaye, Rufisque) et partout au Sénégal : Thiès,
+              Mbour, Touba, Saint-Louis, Kaolack, Tambacounda, Ziguinchor et toutes les 14 régions.
             </p>
           </div>
         </div>

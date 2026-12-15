@@ -9,12 +9,12 @@ export const BRAND_CONTACT = {
 };
 
 export const IMAGES = {
-  heroFleet: '/assets/aistudio/image_b2de72d1.png',
-  van3m: '/assets/aistudio/image_9fb406_a410bdcb.png',
-  van7m: '/assets/aistudio/image_109ccd__1__dd53a36a.png',
-  truck10m: '/assets/aistudio/image_3a095a_747c164c.png',
-  truckLarge: '/assets/aistudio/image_44f8bb_e7efa6b8.png',
-  packagingTeam: '/src/assets/images/service_packaging_team_1796729186034.jpg',
+  heroFleet: '/assets/images/flotte-al-mouhid-transport-senegal.webp',
+  van3m: '/assets/images/fourgon-utilitaire-3m-dakar.webp',
+  van7m: '/assets/images/fourgon-utilitaire-7m-demenagement-senegal.webp',
+  truck10m: '/assets/images/camion-10m-transport-marchandises-senegal.webp',
+  truckLarge: '/assets/images/camion-grand-format-fret-senegal.webp',
+  packagingTeam: '/assets/images/service-emballage-protection-meubles-dakar.webp',
 };
 
 export interface VehicleCategory {
@@ -23,6 +23,7 @@ export interface VehicleCategory {
   dimensionTag: string;
   description: string;
   image: string;
+  imageAlt: string;
   imageMode: 'contain' | 'cover';
 }
 
@@ -30,10 +31,12 @@ export const FLEET_VEHICLES: VehicleCategory[] = [
   {
     id: 'van-3m',
     name: 'Fourgon utilitaire de 3 mètres',
-    dimensionTag: '3 m · Colis & petits volumes',
+    dimensionTag: '3 m · Colis, bagages & petits volumes',
     description:
-      'Idéal pour le transport de petits volumes, les colis, les meubles et les livraisons de marchandises.',
+      'Idéal pour le taxi bagage à Dakar, le transport de colis volumineux, les meubles et les livraisons rapides de marchandises.',
     image: IMAGES.van3m,
+    imageAlt:
+      'Fourgon utilitaire de 3 mètres AL MOUHID TRANSPORT pour taxi bagage et livraison de colis à Dakar',
     imageMode: 'contain',
   },
   {
@@ -41,8 +44,10 @@ export const FLEET_VEHICLES: VehicleCategory[] = [
     name: 'Fourgon utilitaire de 7 mètres',
     dimensionTag: '7 m · Déménagements & volumes moyens',
     description:
-      'Adapté au transport de volumes importants, aux déménagements et aux marchandises encombrantes.',
+      'Adapté aux déménagements à Dakar et vers les régions, au transport de meubles et aux marchandises encombrantes.',
     image: IMAGES.van7m,
+    imageAlt:
+      'Fourgon utilitaire de 7 mètres AL MOUHID TRANSPORT pour déménagement et transport de meubles au Sénégal',
     imageMode: 'cover',
   },
   {
@@ -50,8 +55,10 @@ export const FLEET_VEHICLES: VehicleCategory[] = [
     name: 'Camion de 10 mètres',
     dimensionTag: '10 m · Logistique & gros volumes',
     description:
-      'Une solution adaptée au transport de marchandises volumineuses et aux opérations logistiques de grande envergure.',
+      'Une solution adaptée au transport de marchandises volumineuses, aux déménagements complets et aux opérations logistiques au Sénégal.',
     image: IMAGES.truck10m,
+    imageAlt:
+      'Camion de 10 mètres AL MOUHID TRANSPORT pour le transport de marchandises et matériel au Sénégal',
     imageMode: 'contain',
   },
   {
@@ -59,9 +66,97 @@ export const FLEET_VEHICLES: VehicleCategory[] = [
     name: 'Camion grand format',
     dimensionTag: 'Grand format · Fret national',
     description:
-      'Conçu pour répondre aux besoins de transport de marchandises en grande quantité et aux chargements de grande dimension.',
+      'Conçu pour le transport de marchandises en grande quantité, les équipements lourds et les chargements inter-régions.',
     image: IMAGES.truckLarge,
+    imageAlt:
+      'Camion grand format AL MOUHID TRANSPORT pour le transport national de marchandises au Sénégal',
     imageMode: 'contain',
+  },
+];
+
+export interface ServicePillar {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+}
+
+export const SEO_SERVICES: ServicePillar[] = [
+  {
+    id: 'bagages',
+    title: 'Transport de bagages & taxi bagage',
+    subtitle: 'Dakar & liaisons nationales',
+    description:
+      'Acheminement rapide et sécurisé de vos valises, colis volumineux et effets personnels à Dakar (Pikine, Guédiawaye, Rufisque) et partout au Sénégal.',
+  },
+  {
+    id: 'demenagement',
+    title: 'Déménagement & transport de meubles',
+    subtitle: 'Particuliers et entreprises',
+    description:
+      'Un service de déménagement fiable à Dakar et vers les autres régions : prise en charge de vos meubles, appareils électroménagers et cartons avec manipulation soignée.',
+  },
+  {
+    id: 'marchandises',
+    title: 'Transport et livraison de marchandises',
+    subtitle: 'Professionnels & commerçants',
+    description:
+      'Livraison de marchandises, transport de matériel et d’équipements avec des véhicules de 3 m à grand format adaptés à chaque volume.',
+  },
+  {
+    id: 'emballage',
+    title: "Service d'emballage & protection",
+    subtitle: 'Préparation avant transport',
+    description:
+      'Protection renforcée de vos meubles, objets fragiles et équipements avant le chargement pour garantir un transport avec emballage en toute sérénité au Sénégal.',
+  },
+];
+
+export interface FaqEntry {
+  question: string;
+  answer: string;
+}
+
+export const SEO_FAQ_ITEMS: FaqEntry[] = [
+  {
+    question: 'Comment demander un devis de transport ?',
+    answer:
+      'Cliquez sur « Demander un devis » sur notre site, renseignez votre numéro de téléphone, le lieu de départ, la ou les destinations, le type de chargement ainsi que la date et le créneau souhaités. Vous pouvez aussi joindre une vidéo ou partager votre position pour obtenir une réponse rapide par téléphone ou WhatsApp.',
+  },
+  {
+    question: 'Quels types de biens transportez-vous ?',
+    answer:
+      'Nous assurons le transport de bagages et colis volumineux (taxi bagage), les déménagements complets, le transport de meubles, de cartons, de marchandises commerciales, de matériel et d’équipements professionnels.',
+  },
+  {
+    question: 'Quels véhicules sont disponibles ?',
+    answer:
+      'Notre flotte comprend quatre catégories adaptées à vos volumes : le fourgon utilitaire de 3 mètres, le fourgon utilitaire de 7 mètres, le camion de 10 mètres et le camion grand format.',
+  },
+  {
+    question: 'Al Mouhid Transport intervient-il en dehors de Dakar ?',
+    answer:
+      'Oui. Au-delà de Dakar, Pikine, Guédiawaye et Rufisque, nous intervenons dans l’ensemble des 14 régions du Sénégal : Thiès, Mbour, Touba, Saint-Louis, Kaolack, Diourbel, Louga, Fatick, Kaffrine, Tambacounda, Ziguinchor, Kolda, Sédhiou, Matam et Kédougou, y compris les communes et localités rurales.',
+  },
+  {
+    question: 'Comment est calculé le prix du transport ?',
+    answer:
+      'Le tarif est établi sur devis personnalisé en fonction du trajet (départ et destination), du volume et de la nature du chargement, du véhicule nécessaire, de l’accessibilité et des options éventuelles comme le service d’emballage.',
+  },
+  {
+    question: 'Proposez-vous des services d’emballage ?',
+    answer:
+      'Oui, Al Mouhid Transport propose un service d’emballage et de protection des meubles, cartons, appareils et équipements avant le chargement afin de préserver vos biens tout au long du trajet.',
+  },
+  {
+    question: 'Comment suivre mon transport ?',
+    answer:
+      'Une fois votre transport confirmé, un numéro de suivi (format AMT-AAAA-XXXXX) vous est transmis par WhatsApp. Saisissez-le sur la page « Suivre mon transport » pour consulter chaque étape en temps réel : confirmé, chargement effectué, en cours de transport et livraison effectuée.',
+  },
+  {
+    question: 'Comment contacter le service client ?',
+    answer:
+      'Vous pouvez joindre notre équipe directement par téléphone au +221 77 111 01 68, par WhatsApp via le bouton dédié sur le site, ou par e-mail à modoupouye0168@gmail.com.',
   },
 ];
 

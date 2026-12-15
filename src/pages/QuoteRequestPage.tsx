@@ -125,25 +125,44 @@ export function QuoteRequestPage({
       <section className="w-full bg-brand-navy py-12 lg:py-16 border-b border-brand-white/10">
         <div className="max-w-[1280px] mx-auto px-6">
           <div className="max-w-3xl mx-auto flex flex-col gap-4">
-            <a
-              href="/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/');
-              }}
-              className="inline-flex items-center gap-1.5 text-light-on-primary-container hover:text-brand-gold transition-colors w-fit font-label text-sm font-semibold"
-            >
-              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              <span>Retour à l&apos;accueil</span>
-            </a>
+            <nav aria-label="Fil d'Ariane" className="flex flex-wrap items-center gap-2 text-sm">
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/');
+                }}
+                className="inline-flex items-center gap-1.5 text-light-on-primary-container hover:text-brand-gold transition-colors font-label font-semibold"
+              >
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                <span>Accueil</span>
+              </a>
+              <span className="text-brand-white/40" aria-hidden="true">
+                /
+              </span>
+              <span className="font-label font-medium text-brand-gold">
+                Demander un devis
+              </span>
+            </nav>
             <div className="w-12 h-1 bg-brand-gold" aria-hidden="true" />
             <h1 className="font-headline text-3xl lg:text-4xl text-brand-white">
-              Demander un devis
+              Demander un devis de transport au Sénégal
             </h1>
             <p className="font-body text-lg text-light-on-primary-container text-pretty">
-              Renseignez les informations essentielles de votre transport en quelques instants.
-              Notre équipe vous recontacte rapidement avec une proposition adaptée.
+              Transport de bagages, taxi bagage à Dakar, déménagement de meubles ou livraison de
+              marchandises : renseignez votre trajet pour recevoir rapidement une proposition
+              adaptée.
             </p>
+            <a
+              href="/suivi"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/suivi');
+              }}
+              className="font-label text-sm font-semibold text-brand-gold hover:underline w-fit"
+            >
+              Vous avez déjà un numéro de suivi ? Consulter mon transport →
+            </a>
           </div>
         </div>
       </section>
@@ -395,16 +414,20 @@ export function QuoteRequestPage({
 
                   {/* 6. Description */}
                   <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="devis-description"
-                      className="font-label text-sm font-semibold text-light-on-surface"
-                    >
-                      Description <span className="text-light-error">*</span>
-                    </label>
+                    <div className="flex items-center justify-between gap-2">
+                      <label
+                        htmlFor="devis-description"
+                        className="font-label text-sm font-semibold text-light-on-surface"
+                      >
+                        Description
+                      </label>
+                      <span className="font-label text-xs font-medium text-light-secondary">
+                        Facultatif
+                      </span>
+                    </div>
                     <textarea
                       id="devis-description"
                       rows={3}
-                      required
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Ex. Canapé 3 places, réfrigérateur, 15 cartons. Appartement au 2e étage sans ascenseur, besoin d'emballage."

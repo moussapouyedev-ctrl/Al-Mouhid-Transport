@@ -127,24 +127,43 @@ export function TrackingPage({ initialReference = '', onNavigate }: TrackingPage
       <section className="w-full bg-brand-navy py-12 lg:py-16 border-b border-brand-white/10">
         <div className="max-w-[1280px] mx-auto px-6 flex flex-col gap-6">
           <div className="max-w-3xl flex flex-col gap-4">
-            <a
-              href="/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/');
-              }}
-              className="inline-flex items-center gap-1.5 text-light-on-primary-container hover:text-brand-gold transition-colors w-fit font-label text-sm font-semibold"
-            >
-              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              <span>Retour à l&apos;accueil</span>
-            </a>
+            <nav aria-label="Fil d'Ariane" className="flex flex-wrap items-center gap-2 text-sm">
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/');
+                }}
+                className="inline-flex items-center gap-1.5 text-light-on-primary-container hover:text-brand-gold transition-colors font-label font-semibold"
+              >
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                <span>Accueil</span>
+              </a>
+              <span className="text-brand-white/40" aria-hidden="true">
+                /
+              </span>
+              <span className="font-label font-medium text-brand-gold">
+                Suivre mon transport
+              </span>
+            </nav>
             <div className="w-12 h-1 bg-brand-gold" aria-hidden="true" />
             <h1 className="font-headline text-3xl lg:text-4xl text-brand-white text-balance">
-              Suivez votre transport en toute simplicité.
+              Suivre votre transport au Sénégal en toute simplicité.
             </h1>
             <p className="font-body text-lg text-light-on-primary-container text-pretty">
-              Renseignez votre numéro de suivi pour consulter l&apos;avancement de votre transport.
+              Renseignez votre numéro de suivi AL MOUHID TRANSPORT pour consulter l&apos;avancement
+              de votre déménagement, transport de bagages ou livraison de marchandises.
             </p>
+            <a
+              href="/devis"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/devis');
+              }}
+              className="font-label text-sm font-semibold text-brand-gold hover:underline w-fit"
+            >
+              Besoin d&apos;organiser un nouveau transport ? Demander un devis →
+            </a>
           </div>
 
           {/* Barre de recherche de référence */}

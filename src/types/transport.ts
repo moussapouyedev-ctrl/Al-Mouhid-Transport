@@ -69,6 +69,7 @@ export type AppRoute =
   | { page: 'devis'; preselectedVehicle?: string }
   | { page: 'devis-confirmation' }
   | { page: 'suivi'; reference?: string }
+  | { page: 'not-found' }
   | { page: 'admin-dashboard' }
   | { page: 'admin-devis' }
   | { page: 'admin-devis-detail'; quoteId: string }

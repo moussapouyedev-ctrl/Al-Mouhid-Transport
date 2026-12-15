@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { PublicFooter } from './components/PublicFooter';
 import { PublicHeader } from './components/PublicHeader';
+import { SeoHead } from './components/SeoHead';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { AdminQuoteDetailPage } from './pages/AdminQuoteDetailPage';
 import { AdminQuotesPage } from './pages/AdminQuotesPage';
@@ -8,6 +9,7 @@ import { AdminSettingsPage } from './pages/AdminSettingsPage';
 import { AdminTrackingDetailPage } from './pages/AdminTrackingDetailPage';
 import { AdminTrackingPage } from './pages/AdminTrackingPage';
 import { HomePage } from './pages/HomePage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { QuoteConfirmationPage } from './pages/QuoteConfirmationPage';
 import { QuoteRequestPage } from './pages/QuoteRequestPage';
 import { TrackingPage } from './pages/TrackingPage';
@@ -57,7 +59,11 @@ function parseLocation(hrefSearch: string, pathnameRaw: string): AppRoute {
     return { page: 'admin-parametres' };
   }
 
-  return { page: 'accueil' };
+  if (pathname === '/') {
+    return { page: 'accueil' };
+  }
+
+  return { page: 'not-found' };
 }
 
 export default function App() {
@@ -86,29 +92,58 @@ export default function App() {
 
   // Admin routes render inside AdminLayout without public header/footer
   if (route.page === 'admin-dashboard') {
-    return <AdminDashboardPage onNavigate={navigate} />;
+    return (
+      <>
+        <SeoHead route={route} />
+        <AdminDashboardPage onNavigate={navigate} />
+      </>
+    );
   }
   if (route.page === 'admin-devis') {
-    return <AdminQuotesPage onNavigate={navigate} />;
+    return (
+      <>
+        <SeoHead route={route} />
+        <AdminQuotesPage onNavigate={navigate} />
+      </>
+    );
   }
   if (route.page === 'admin-devis-detail') {
-    return <AdminQuoteDetailPage quoteId={route.quoteId} onNavigate={navigate} />;
+    return (
+      <>
+        <SeoHead route={route} />
+        <AdminQuoteDetailPage quoteId={route.quoteId} onNavigate={navigate} />
+      </>
+    );
   }
   if (route.page === 'admin-suivi') {
-    return <AdminTrackingPage onNavigate={navigate} />;
+    return (
+      <>
+        <SeoHead route={route} />
+        <AdminTrackingPage onNavigate={navigate} />
+      </>
+    );
   }
   if (route.page === 'admin-suivi-detail') {
     return (
-      <AdminTrackingDetailPage reference={route.reference} onNavigate={navigate} />
+      <>
+        <SeoHead route={route} />
+        <AdminTrackingDetailPage reference={route.reference} onNavigate={navigate} />
+      </>
     );
   }
   if (route.page === 'admin-parametres') {
-    return <AdminSettingsPage onNavigate={navigate} />;
+    return (
+      <>
+        <SeoHead route={route} />
+        <AdminSettingsPage onNavigate={navigate} />
+      </>
+    );
   }
 
   // Public routes share PublicHeader & PublicFooter
   return (
     <div className="min-h-screen bg-light-surface text-light-on-surface font-body antialiased flex flex-col">
+      <SeoHead route={route} />
       <PublicHeader
         currentPage={route.page}
         onNavigate={navigate}
@@ -130,6 +165,9 @@ export default function App() {
         )}
         {route.page === 'suivi' && (
           <TrackingPage initialReference={route.reference} onNavigate={navigate} />
+        )}
+        {route.page === 'not-found' && (
+          <NotFoundPage onNavigate={navigate} />
         )}
       </main>
 
